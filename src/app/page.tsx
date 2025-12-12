@@ -11,29 +11,34 @@ import { themes } from '@/lib/themes';
 const initialImageUrl = PlaceHolderImages.find(img => img.id === 'profile-picture')?.imageUrl || '';
 
 const initialBiodata: Biodata = {
-  name: 'Aisha Ahmed',
-  age: '28',
-  occupation: 'Software Engineer',
-  location: 'Kuala Lumpur, Malaysia',
+  name: 'Sadiya Salim',
+  age: '21',
+  occupation: 'Pursuing L.L.B.',
+  location: 'Chittagong, Bangladesh',
   imageUrl: initialImageUrl,
-  about: 'A passionate and driven individual with a strong foundation in Islamic values. I find joy in continuous learning, both in my professional life and in my faith. Seeking a partner who is kind, supportive, and shares a similar outlook on life.',
+  about: 'I come from a close-knit and loving family that values traditions and cherishes the bonds we share. Born and brought up in Chittagong, I am proud of my cultural roots and embrace both modern and traditional values in life.',
   details: [
-    { key: 'Height', value: '5\' 5"' },
-    { key: 'Marital Status', value: 'Never Married' },
-    { key: 'Religious Practice', value: 'Prays 5 times a day' },
-    { key: 'Education', value: 'M.Sc. in Computer Science' },
+    { key: 'Date of Birth', value: '01 October 2002' },
+    { key: 'Height', value: '160.02 cms' },
+    { key: 'Complexion', value: 'Medium' },
+    { key: 'Body Structure', value: 'Normal' },
+    { key: 'Mother Tongue', value: 'Bengali' },
+    { key: 'Contact Phone', value: '01317654893 (Guardian)' },
+    { key: 'Email', value: 'sadiyasallim500@gmail.com' },
+    { key: 'Address', value: 'Panch bari, Mariam nagar, Ranguniya, Chittagong' },
   ],
-  fatherName: 'Mohammed Ahmed',
+  fatherName: 'Mohammad Salim',
   fatherOccupation: 'Businessman',
-  motherName: 'Fatima Ahmed',
-  motherOccupation: 'Homemaker',
+  motherName: 'Rabeya Begum',
+  motherOccupation: 'Housewife',
   siblings: [
-    { name: 'Yusuf Ahmed', relation: 'Elder Brother', occupation: 'Doctor' }
+    { name: 'Mohammad Ariful Islam', relation: 'Brother', occupation: 'B.Sc Engineer at Computer Science & Engineering' },
+    { name: 'Effat Sultana Erin', relation: 'Sister', occupation: 'Pursuing Diploma at Architectural Engineering' }
   ],
   sect: 'Sunni',
   revert: 'Born Muslim',
-  hobbies: 'Reading, Islamic History, Hiking',
-  partnerExpectations: 'I am looking for a partner who is religious, family-oriented, and has a good sense of humor. Someone who is ambitious but also knows how to enjoy the simple things in life. Honesty, respect, and open communication are very important to me.',
+  hobbies: 'Reading, Cooking, Traveling',
+  partnerExpectations: 'A person who values family bonds, respects traditions, and believes in the sanctity of marriage.',
 };
 
 export default function Home() {
