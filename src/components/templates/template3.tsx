@@ -14,7 +14,7 @@ export default function Template3({ data, includeImage }: TemplateProps) {
   if (data.motherOccupation) familyDetails.push({ key: "Mother's Occupation", value: data.motherOccupation });
   
   if (data.siblings && data.siblings.length > 0) {
-    data.siblings.forEach(s => familyDetails.push({ key: s.relation, value: s.name}));
+    data.siblings.forEach(s => familyDetails.push({ key: s.relation, value: `${s.name}${s.occupation ? ` (${s.occupation})` : ''}`}));
   }
 
   return (

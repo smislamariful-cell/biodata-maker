@@ -52,7 +52,7 @@ export default function Template1({ data, includeImage }: TemplateProps) {
                     <h3 className="font-headline text-xl font-semibold text-primary/90 mb-4 flex items-center col-span-full"><Users className="mr-3 text-accent" /> Siblings</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 text-lg">
                         {data.siblings.map((sibling, index) => (
-                            <div key={index}><span className="font-semibold">{sibling.relation}:</span> {sibling.name}</div>
+                            <div key={index}><span className="font-semibold">{sibling.relation}:</span> {sibling.name}{sibling.occupation && ` (${sibling.occupation})`}</div>
                         ))}
                     </div>
                 </div>

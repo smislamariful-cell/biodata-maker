@@ -11,7 +11,7 @@ export interface Biodata {
   fatherOccupation?: string;
   motherName?: string;
   motherOccupation?: string;
-  siblings?: { name: string; relation: string }[];
+  siblings?: { name: string; relation: string; occupation?: string }[];
   // Religious & Personal
   sect?: string;
   revert?: string;

@@ -40,6 +40,7 @@ const biodataSchema = z.object({
   siblings: z.array(z.object({
     name: z.string().min(1, 'Name cannot be empty'),
     relation: z.string().min(1, 'Relation cannot be empty'),
+    occupation: z.string().optional(),
   })).optional(),
   sect: z.string().optional(),
   revert: z.string().optional(),
@@ -212,27 +213,36 @@ export default function BioForm({ onFormChange, initialData }: BioFormProps) {
                     <div className="space-y-4 pt-2">
                         <h3 className="text-sm font-medium">Siblings</h3>
                         {siblingFields.map((field, index) => (
-                        <div key={field.id} className="flex items-end gap-2">
+                        <div key={field.id} className="grid grid-cols-3 items-end gap-2">
                             <FormField control={form.control} name={`siblings.${index}.name`} render={({ field }) => (
-                            <FormItem className="flex-1">
+                            <FormItem>
                                 <FormLabel className={index !== 0 ? 'sr-only' : ''}>Sibling's Name</FormLabel>
                                 <FormControl><Input placeholder="e.g., Ali" {...field} /></FormControl>
                                 <FormMessage />
                             </FormItem>
                             )} />
                             <FormField control={form.control} name={`siblings.${index}.relation`} render={({ field }) => (
-                            <FormItem className="flex-1">
+                            <FormItem>
                                 <FormLabel className={index !== 0 ? 'sr-only' : ''}>Relation</FormLabel>
                                 <FormControl><Input placeholder="e.g., Elder Brother" {...field} /></FormControl>
                                 <FormMessage />
                             </FormItem>
                             )} />
-                            <Button type="button" variant="ghost" size="icon" onClick={() => removeSibling(index)}>
-                            <Trash2 className="h-4 w-4 text-destructive" />
-                            </Button>
+                            <div className="flex items-end gap-1">
+                                <FormField control={form.control} name={`siblings.${index}.occupation`} render={({ field }) => (
+                                <FormItem className="flex-1">
+                                    <FormLabel className={index !== 0 ? 'sr-only' : ''}>Occupation</FormLabel>
+                                    <FormControl><Input placeholder="e.g., Student" {...field} /></FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                                )} />
+                                <Button type="button" variant="ghost" size="icon" onClick={() => removeSibling(index)}>
+                                    <Trash2 className="h-4 w-4 text-destructive" />
+                                </Button>
+                            </div>
                         </div>
                         ))}
-                         <Button type="button" variant="outline" size="sm" onClick={() => appendSibling({ name: '', relation: '' })}>
+                         <Button type="button" variant="outline" size="sm" onClick={() => appendSibling({ name: '', relation: '', occupation: '' })}>
                             <PlusCircle className="mr-2 h-4 w-4" /> Add Sibling
                         </Button>
                     </div>

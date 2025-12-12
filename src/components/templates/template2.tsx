@@ -82,7 +82,7 @@ export default function Template2({ data, includeImage }: TemplateProps) {
                     {data.siblings.map((sibling, index) => (
                         <li key={index} className="flex">
                             <span className="font-semibold w-1/3">{sibling.relation}</span>
-                            <span className="w-2/3 text-foreground/80">{sibling.name}</span>
+                            <span className="w-2/3 text-foreground/80">{sibling.name}{sibling.occupation && ` (${sibling.occupation})`}</span>
                         </li>
                     ))}
                     </ul>
