@@ -1,0 +1,13 @@
+
+{
+  "build": {
+    "env": {
+      "GENKIT_ENV": "production"
+    }
+  },
+  "functions": {
+    "src/app/**/*.ts": {
+      "maxDuration": 30
+    }
+  }
+}
