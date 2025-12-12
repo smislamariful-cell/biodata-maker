@@ -12,7 +12,10 @@ export default function Template3({ data, includeImage }: TemplateProps) {
   if (data.fatherOccupation) familyDetails.push({ key: "Father's Occupation", value: data.fatherOccupation });
   if (data.motherName) familyDetails.push({ key: "Mother's Name", value: data.motherName });
   if (data.motherOccupation) familyDetails.push({ key: "Mother's Occupation", value: data.motherOccupation });
-  if (data.siblings) familyDetails.push({ key: 'Siblings', value: data.siblings });
+  
+  if (data.siblings && data.siblings.length > 0) {
+    data.siblings.forEach(s => familyDetails.push({ key: s.relation, value: s.name}));
+  }
 
   return (
     <div className="bg-card text-card-foreground font-body p-10 md:p-14 min-h-[29.7cm]">

@@ -1,13 +1,15 @@
 import Image from 'next/image';
 import { Separator } from '@/components/ui/separator';
 import type { TemplateProps } from './template-props';
-import { User, Briefcase, MapPin, Info, Home, Heart, BookOpen } from 'lucide-react';
+import { User, Briefcase, MapPin, Info, Home, Heart, BookOpen, Users } from 'lucide-react';
 
 export default function Template1({ data, includeImage }: TemplateProps) {
   const allDetails = [...data.details];
   if (data.sect) allDetails.push({ key: 'Sect', value: data.sect });
   if (data.revert) allDetails.push({ key: 'Revert/Born', value: data.revert });
   if (data.hobbies) allDetails.push({ key: 'Hobbies', value: data.hobbies });
+
+  const hasFamilyDetails = data.fatherName || data.motherName || data.fatherOccupation || data.motherOccupation || (data.siblings && data.siblings.length > 0);
 
   return (
     <div className="bg-card text-card-foreground font-body p-10 md:p-12 lg:p-16">
@@ -36,16 +38,25 @@ export default function Template1({ data, includeImage }: TemplateProps) {
           <p className="text-lg leading-relaxed text-foreground/80">{data.about}</p>
         </section>
 
-        {(data.fatherName || data.motherName || data.siblings || data.fatherOccupation || data.motherOccupation) && (
+        {hasFamilyDetails && (
           <section className="mb-10">
             <h2 className="font-headline text-2xl font-semibold text-primary mb-6 flex items-center"><Home className="mr-3 text-accent" /> Family Background</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 text-lg">
-              {data.fatherName && <div className="flex items-center"><span className="font-semibold w-36">Father's Name:</span> {data.fatherName}</div>}
-              {data.fatherOccupation && <div className="flex items-center"><span className="font-semibold w-36">Father's Occupation:</span> {data.fatherOccupation}</div>}
-              {data.motherName && <div className="flex items-center"><span className="font-semibold w-36">Mother's Name:</span> {data.motherName}</div>}
-              {data.motherOccupation && <div className="flex items-center"><span className="font-semibold w-36">Mother's Occupation:</span> {data.motherOccupation}</div>}
-              {data.siblings && <div className="flex items-center col-span-full"><span className="font-semibold w-36">Siblings:</span> {data.siblings}</div>}
+              {data.fatherName && <div className="flex items-center"><span className="font-semibold w-40">Father's Name:</span> {data.fatherName}</div>}
+              {data.fatherOccupation && <div className="flex items-center"><span className="font-semibold w-40">Father's Occupation:</span> {data.fatherOccupation}</div>}
+              {data.motherName && <div className="flex items-center"><span className="font-semibold w-40">Mother's Name:</span> {data.motherName}</div>}
+              {data.motherOccupation && <div className="flex items-center"><span className="font-semibold w-40">Mother's Occupation:</span> {data.motherOccupation}</div>}
             </div>
+            {data.siblings && data.siblings.length > 0 && (
+                <div className="mt-6">
+                    <h3 className="font-headline text-xl font-semibold text-primary/90 mb-4 flex items-center col-span-full"><Users className="mr-3 text-accent" /> Siblings</h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 text-lg">
+                        {data.siblings.map((sibling, index) => (
+                            <div key={index}><span className="font-semibold">{sibling.relation}:</span> {sibling.name}</div>
+                        ))}
+                    </div>
+                </div>
+            )}
           </section>
         )}
 

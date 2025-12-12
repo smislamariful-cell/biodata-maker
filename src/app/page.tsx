@@ -26,7 +26,7 @@ const initialBiodata: Biodata = {
   fatherOccupation: '',
   motherName: '',
   motherOccupation: '',
-  siblings: '',
+  siblings: [],
   sect: '',
   revert: '',
   hobbies: '',

@@ -37,7 +37,10 @@ const biodataSchema = z.object({
   fatherOccupation: z.string().optional(),
   motherName: z.string().optional(),
   motherOccupation: z.string().optional(),
-  siblings: z.string().optional(),
+  siblings: z.array(z.object({
+    name: z.string().min(1, 'Name cannot be empty'),
+    relation: z.string().min(1, 'Relation cannot be empty'),
+  })).optional(),
   sect: z.string().optional(),
   revert: z.string().optional(),
   hobbies: z.string().optional(),
@@ -54,9 +57,14 @@ export default function BioForm({ onFormChange, initialData }: BioFormProps) {
     defaultValues: initialData,
   });
 
-  const { fields, append, remove } = useFieldArray({
+  const { fields: detailFields, append: appendDetail, remove: removeDetail } = useFieldArray({
     control: form.control,
     name: 'details',
+  });
+
+  const { fields: siblingFields, append: appendSibling, remove: removeSibling } = useFieldArray({
+    control: form.control,
+    name: 'siblings',
   });
 
   const watchedData = form.watch();
@@ -201,13 +209,33 @@ export default function BioForm({ onFormChange, initialData }: BioFormProps) {
                             </FormItem>
                         )} />
                     </div>
-                  <FormField control={form.control} name="siblings" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Siblings</FormLabel>
-                      <FormControl><Input placeholder="e.g., 1 elder brother, 2 younger sisters" {...field} /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
+                    <div className="space-y-4 pt-2">
+                        <h3 className="text-sm font-medium">Siblings</h3>
+                        {siblingFields.map((field, index) => (
+                        <div key={field.id} className="flex items-end gap-2">
+                            <FormField control={form.control} name={`siblings.${index}.name`} render={({ field }) => (
+                            <FormItem className="flex-1">
+                                <FormLabel className={index !== 0 ? 'sr-only' : ''}>Sibling's Name</FormLabel>
+                                <FormControl><Input placeholder="e.g., Ali" {...field} /></FormControl>
+                                <FormMessage />
+                            </FormItem>
+                            )} />
+                            <FormField control={form.control} name={`siblings.${index}.relation`} render={({ field }) => (
+                            <FormItem className="flex-1">
+                                <FormLabel className={index !== 0 ? 'sr-only' : ''}>Relation</FormLabel>
+                                <FormControl><Input placeholder="e.g., Elder Brother" {...field} /></FormControl>
+                                <FormMessage />
+                            </FormItem>
+                            )} />
+                            <Button type="button" variant="ghost" size="icon" onClick={() => removeSibling(index)}>
+                            <Trash2 className="h-4 w-4 text-destructive" />
+                            </Button>
+                        </div>
+                        ))}
+                         <Button type="button" variant="outline" size="sm" onClick={() => appendSibling({ name: '', relation: '' })}>
+                            <PlusCircle className="mr-2 h-4 w-4" /> Add Sibling
+                        </Button>
+                    </div>
                 </div>
               </TabsContent>
 
@@ -262,7 +290,7 @@ export default function BioForm({ onFormChange, initialData }: BioFormProps) {
                     </AlertDialog>
                   </div>
                   <div className='space-y-4'>
-                    {fields.map((field, index) => (
+                    {detailFields.map((field, index) => (
                       <div key={field.id} className="flex items-end gap-2">
                         <FormField control={form.control} name={`details.${index}.key`} render={({ field }) => (
                           <FormItem className="flex-1">
@@ -278,13 +306,13 @@ export default function BioForm({ onFormChange, initialData }: BioFormProps) {
                              <FormMessage />
                           </FormItem>
                         )} />
-                        <Button type="button" variant="ghost" size="icon" onClick={() => remove(index)}>
+                        <Button type="button" variant="ghost" size="icon" onClick={() => removeDetail(index)}>
                           <Trash2 className="h-4 w-4 text-destructive" />
                         </Button>
                       </div>
                     ))}
                   </div>
-                  <Button type="button" variant="outline" size="sm" onClick={() => append({ key: '', value: '' })}>
+                  <Button type="button" variant="outline" size="sm" onClick={() => appendDetail({ key: '', value: '' })}>
                     <PlusCircle className="mr-2 h-4 w-4" /> Add Custom Field
                   </Button>
                 </div>
