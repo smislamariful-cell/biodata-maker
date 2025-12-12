@@ -60,14 +60,16 @@ export default function Template2({ data, includeImage }: TemplateProps) {
             <p className="text-md leading-relaxed text-foreground/80">{data.about}</p>
           </section>
 
-          {(data.fatherName || data.motherName || data.siblings) && (
+          {(data.fatherName || data.motherName || data.siblings || data.fatherOccupation || data.motherOccupation) && (
             <section className="mb-10">
               <h3 className="font-headline text-2xl font-bold text-primary border-b-2 border-accent pb-2 mb-4 flex items-center">
                 <Home className="mr-3" /> Family Background
               </h3>
               <ul className="space-y-3">
                 {data.fatherName && <li className="flex"><span className="font-semibold w-1/3">Father's Name</span><span className="w-2/3 text-foreground/80">{data.fatherName}</span></li>}
+                {data.fatherOccupation && <li className="flex"><span className="font-semibold w-1/3">Father's Occupation</span><span className="w-2/3 text-foreground/80">{data.fatherOccupation}</span></li>}
                 {data.motherName && <li className="flex"><span className="font-semibold w-1/3">Mother's Name</span><span className="w-2/3 text-foreground/80">{data.motherName}</span></li>}
+                {data.motherOccupation && <li className="flex"><span className="font-semibold w-1/3">Mother's Occupation</span><span className="w-2/3 text-foreground/80">{data.motherOccupation}</span></li>}
                 {data.siblings && <li className="flex"><span className="font-semibold w-1/3">Siblings</span><span className="w-2/3 text-foreground/80">{data.siblings}</span></li>}
               </ul>
             </section>

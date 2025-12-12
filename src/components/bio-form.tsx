@@ -34,7 +34,9 @@ const biodataSchema = z.object({
     value: z.string().min(1, 'Value cannot be empty'),
   })),
   fatherName: z.string().optional(),
+  fatherOccupation: z.string().optional(),
   motherName: z.string().optional(),
+  motherOccupation: z.string().optional(),
   siblings: z.string().optional(),
   sect: z.string().optional(),
   revert: z.string().optional(),
@@ -167,20 +169,38 @@ export default function BioForm({ onFormChange, initialData }: BioFormProps) {
 
               <TabsContent value="family" className="mt-6">
                 <div className="space-y-4">
-                  <FormField control={form.control} name="fatherName" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Father's Name</FormLabel>
-                      <FormControl><Input placeholder="Father's full name" {...field} /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
-                  <FormField control={form.control} name="motherName" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Mother's Name</FormLabel>
-                      <FormControl><Input placeholder="Mother's full name" {...field} /></FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )} />
+                    <div className="grid grid-cols-2 gap-4">
+                        <FormField control={form.control} name="fatherName" render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>Father's Name</FormLabel>
+                            <FormControl><Input placeholder="Father's full name" {...field} /></FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )} />
+                        <FormField control={form.control} name="fatherOccupation" render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>Father's Occupation</FormLabel>
+                            <FormControl><Input placeholder="e.g., Doctor" {...field} /></FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )} />
+                    </div>
+                    <div className="grid grid-cols-2 gap-4">
+                        <FormField control={form.control} name="motherName" render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>Mother's Name</FormLabel>
+                            <FormControl><Input placeholder="Mother's full name" {...field} /></FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )} />
+                        <FormField control={form.control} name="motherOccupation" render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>Mother's Occupation</FormLabel>
+                            <FormControl><Input placeholder="e.g., Teacher" {...field} /></FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )} />
+                    </div>
                   <FormField control={form.control} name="siblings" render={({ field }) => (
                     <FormItem>
                       <FormLabel>Siblings</FormLabel>

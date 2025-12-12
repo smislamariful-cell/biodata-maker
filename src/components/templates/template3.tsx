@@ -9,7 +9,9 @@ export default function Template3({ data, includeImage }: TemplateProps) {
 
   const familyDetails = [];
   if (data.fatherName) familyDetails.push({ key: "Father's Name", value: data.fatherName });
+  if (data.fatherOccupation) familyDetails.push({ key: "Father's Occupation", value: data.fatherOccupation });
   if (data.motherName) familyDetails.push({ key: "Mother's Name", value: data.motherName });
+  if (data.motherOccupation) familyDetails.push({ key: "Mother's Occupation", value: data.motherOccupation });
   if (data.siblings) familyDetails.push({ key: 'Siblings', value: data.siblings });
 
   return (

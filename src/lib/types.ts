@@ -8,7 +8,9 @@ export interface Biodata {
   details: { key: string; value: string }[];
   // Family
   fatherName?: string;
+  fatherOccupation?: string;
   motherName?: string;
+  motherOccupation?: string;
   siblings?: string;
   // Religious & Personal
   sect?: string;
