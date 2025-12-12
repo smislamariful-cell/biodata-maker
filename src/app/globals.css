@@ -69,22 +69,35 @@
 
 @layer utilities {
   @media print {
-    .print-hidden {
-      display: none !important;
-    }
-    body {
+    body, #printable-area {
+      background-color: white !important;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
-    #printable-area {
-      display: block;
+    .print-hidden {
+      display: none !important;
+    }
+    body > *:not(#printable-container) {
+      display: none;
+    }
+    #printable-container {
+      display: block !important;
+      position: fixed;
+      top: 0;
+      left: 0;
       width: 100%;
-      height: 100%;
+      height: auto;
       margin: 0;
       padding: 0;
-      border: none !important;
+      border: none;
+      z-index: 9999;
+    }
+    #printable-area {
       box-shadow: none !important;
+      border: none !important;
       transform: scale(1);
+      width: 100%;
+      min-height: 29.7cm; /* A4 height */
     }
     .page-break-before {
       break-before: page;

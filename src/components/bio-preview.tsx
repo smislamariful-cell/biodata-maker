@@ -31,10 +31,7 @@ const templates: { [key: string]: React.ComponentType<{ data: Biodata; includeIm
 };
 
 const handlePrint = () => {
-  // Temporarily hide other elements for printing
-  document.body.classList.add('printing');
   window.print();
-  document.body.classList.remove('printing');
 };
 
 export default function BioPreview({
@@ -50,21 +47,6 @@ export default function BioPreview({
 
   return (
     <div className="sticky top-24">
-      <style jsx global>{`
-        @media print {
-          body.printing > *:not(#printable-container) {
-            display: none;
-          }
-          #printable-container {
-            display: block;
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-          }
-        }
-      `}</style>
       <Card className="print-hidden">
         <CardContent className="p-4 md:p-6">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
