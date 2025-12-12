@@ -1,11 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { Biodata } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import BioForm from '@/components/bio-form';
 import BioPreview from '@/components/bio-preview';
 import Header from '@/components/header';
+import { themes } from '@/lib/themes';
 
 const initialImageUrl = PlaceHolderImages.find(img => img.id === 'profile-picture')?.imageUrl || '';
 
@@ -22,21 +23,33 @@ const initialBiodata: Biodata = {
     { key: 'Religious Practice', value: 'Prays 5 times a day' },
     { key: 'Education', value: 'M.Sc. in Computer Science' },
   ],
-  fatherName: '',
-  fatherOccupation: '',
-  motherName: '',
-  motherOccupation: '',
-  siblings: [],
-  sect: '',
-  revert: '',
-  hobbies: '',
-  partnerExpectations: '',
+  fatherName: 'Mohammed Ahmed',
+  fatherOccupation: 'Businessman',
+  motherName: 'Fatima Ahmed',
+  motherOccupation: 'Homemaker',
+  siblings: [
+    { name: 'Yusuf Ahmed', relation: 'Elder Brother', occupation: 'Doctor' }
+  ],
+  sect: 'Sunni',
+  revert: 'Born Muslim',
+  hobbies: 'Reading, Islamic History, Hiking',
+  partnerExpectations: 'I am looking for a partner who is religious, family-oriented, and has a good sense of humor. Someone who is ambitious but also knows how to enjoy the simple things in life. Honesty, respect, and open communication are very important to me.',
 };
 
 export default function Home() {
   const [biodata, setBiodata] = useState<Biodata>(initialBiodata);
   const [selectedTemplate, setSelectedTemplate] = useState('template1');
   const [includeImage, setIncludeImage] = useState(true);
+  const [selectedTheme, setSelectedTheme] = useState(themes[0].name);
+
+  useEffect(() => {
+    const theme = themes.find(t => t.name === selectedTheme);
+    if (theme) {
+      Object.entries(theme.cssVars).forEach(([key, value]) => {
+        document.documentElement.style.setProperty(key, value);
+      });
+    }
+  }, [selectedTheme]);
 
   const handleFormChange = (newData: Biodata) => {
     setBiodata(newData);
@@ -57,6 +70,8 @@ export default function Home() {
               onTemplateChange={setSelectedTemplate}
               includeImage={includeImage}
               onImageToggle={setIncludeImage}
+              selectedTheme={selectedTheme}
+              onThemeChange={setSelectedTheme}
             />
           </div>
         </div>

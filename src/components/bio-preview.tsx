@@ -1,7 +1,8 @@
 'use client';
 
-import { FileDown, ImageIcon, ImageOff, Paintbrush } from 'lucide-react';
+import { FileDown, ImageIcon, ImageOff, Paintbrush, Palette } from 'lucide-react';
 import type { Biodata } from '@/lib/types';
+import { themes } from '@/lib/themes';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -19,6 +20,8 @@ interface BioPreviewProps {
   onTemplateChange: (template: string) => void;
   includeImage: boolean;
   onImageToggle: (include: boolean) => void;
+  selectedTheme: string;
+  onThemeChange: (theme: string) => void;
 }
 
 const templates: { [key: string]: React.ComponentType<{ data: Biodata; includeImage: boolean }> } = {
@@ -40,6 +43,8 @@ export default function BioPreview({
   onTemplateChange,
   includeImage,
   onImageToggle,
+  selectedTheme,
+  onThemeChange,
 }: BioPreviewProps) {
   const SelectedTemplate = templates[template];
 
@@ -62,7 +67,26 @@ export default function BioPreview({
       `}</style>
       <Card className="print-hidden">
         <CardContent className="p-4 md:p-6">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+             <div className="space-y-2">
+              <Label htmlFor="theme-select">Color Theme</Label>
+              <Select value={selectedTheme} onValueChange={onThemeChange}>
+                <SelectTrigger id="theme-select">
+                  <Palette className="mr-2" />
+                  <SelectValue placeholder="Select a theme" />
+                </SelectTrigger>
+                <SelectContent>
+                  {themes.map((theme) => (
+                    <SelectItem key={theme.name} value={theme.name}>
+                      <div className="flex items-center gap-2">
+                        <div className="h-4 w-4 rounded-full" style={{ backgroundColor: `hsl(${theme.previewColor})` }} />
+                        {theme.name}
+                      </div>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
             <div className="space-y-2">
               <Label htmlFor="template-select">Template</Label>
               <Select value={template} onValueChange={onTemplateChange}>
