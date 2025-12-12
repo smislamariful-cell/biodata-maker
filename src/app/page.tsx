@@ -11,39 +11,37 @@ import { themes } from '@/lib/themes';
 const initialImageUrl = PlaceHolderImages.find(img => img.id === 'profile-picture')?.imageUrl || '';
 
 const initialBiodata: Biodata = {
-  name: 'Sadiya Sultana Akhi',
-  age: '21',
-  occupation: 'Pursuing L.L.B.',
-  location: 'Chittagong, Bangladesh',
+  name: 'Aisha Khan',
+  age: '28',
+  occupation: 'Graphic Designer',
+  location: 'Toronto, Canada',
   imageUrl: initialImageUrl,
-  about: 'I come from a close-knit and loving family that values traditions and cherishes the bonds we share. Born and brought up in Chittagong, I am proud of my cultural roots and embrace both modern and traditional values in life.',
+  about: 'A creative and compassionate individual with a passion for art and community service. I find joy in the little things and believe in living a balanced life grounded in faith and kindness.',
   details: [
-    { key: 'Date of Birth', value: '01 October 2002' },
-    { key: 'Height', value: '160.02 cms' },
-    { key: 'Complexion', value: 'Medium' },
-    { key: 'Body Structure', value: 'Normal' },
-    { key: 'Mother Tongue', value: 'Bengali' },
-    { key: 'Contact Phone', value: '01317654893 (Guardian)' },
-    { key: 'Email', value: 'sadiyasallim500@gmail.com' },
-    { key: 'Address', value: 'Panch bari, Mariam nagar, Ranguniya, Chittagong' },
+    { key: 'Date of Birth', value: '15 June 1996' },
+    { key: 'Height', value: '165 cm' },
+    { key: 'Complexion', value: 'Fair' },
+    { key: 'Body Structure', value: 'Slim' },
+    { key: 'Mother Tongue', value: 'Urdu' },
+    { key: 'Contact Phone', value: '(123) 456-7890 (Guardian)' },
+    { key: 'Email', value: 'aisha.k@example.com' },
+    { key: 'Address', value: '123 Maple Street, Toronto, ON, Canada' },
   ],
   education: [
-    { key: 'S.S.C', value: 'Kapashgola City Corp. Girls H. School' },
-    { key: 'H.S.C', value: 'S.M Nasir Uddin Girls College' },
-    { key: 'Hons.', value: 'Southern University Bangladesh' },
+    { key: 'High School', value: 'Maplewood Collegiate Institute' },
+    { key: 'University', value: 'OCAD University (Bachelor of Design)' },
   ],
-  fatherName: 'Mohammad Salim',
-  fatherOccupation: 'Businessman',
-  motherName: 'Rabeya Begum',
-  motherOccupation: 'Housewife',
+  fatherName: 'Ibrahim Khan',
+  fatherOccupation: 'Civil Engineer',
+  motherName: 'Fatima Khan',
+  motherOccupation: 'Homemaker',
   siblings: [
-    { name: 'Mohammad Ariful Islam', relation: 'Brother', occupation: 'AI&ML Engineer' },
-    { name: 'Effat Sultana Erin', relation: 'Sister', occupation: 'Pursuing Diploma at Architecture Technology' }
+    { name: 'Omar Khan', relation: 'Elder Brother', occupation: 'Software Developer' }
   ],
   sect: 'Sunni',
   revert: 'Born Muslim',
-  hobbies: 'Reading, Cooking, Traveling',
-  partnerExpectations: 'A person who values family bonds, respects traditions, and believes in the sanctity of marriage.',
+  hobbies: 'Painting, Calligraphy, Volunteering',
+  partnerExpectations: 'Looking for a practicing Muslim who is kind, understanding, and has a good sense of humor. Someone who values family, respects elders, and is supportive of my career.',
 };
 
 export default function Home() {
