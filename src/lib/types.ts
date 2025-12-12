@@ -6,6 +6,7 @@ export interface Biodata {
   imageUrl: string;
   about: string;
   details: { key: string; value: string }[];
+  education?: { key: string; value: string }[];
   // Family
   fatherName?: string;
   fatherOccupation?: string;

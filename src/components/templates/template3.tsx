@@ -7,6 +7,8 @@ export default function Template3({ data, includeImage }: TemplateProps) {
   if (data.revert) allDetails.push({ key: 'Revert/Born', value: data.revert });
   if (data.hobbies) allDetails.push({ key: 'Hobbies', value: data.hobbies });
 
+  const hasEducationDetails = data.education && data.education.length > 0;
+
   const familyDetails = [];
   if (data.fatherName) familyDetails.push({ key: "Father's Name", value: data.fatherName });
   if (data.fatherOccupation) familyDetails.push({ key: "Father's Occupation", value: data.fatherOccupation });
@@ -48,6 +50,22 @@ export default function Template3({ data, includeImage }: TemplateProps) {
           </section>
           
           <div className="h-px bg-border my-12"></div>
+
+          {hasEducationDetails && (
+            <section>
+              <h2 className="text-2xl font-bold text-primary mb-6">Education</h2>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
+                {data.education?.map((edu, index) => (
+                  <div key={index} className="space-y-1">
+                    <h3 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">{edu.key}</h3>
+                    <p className="text-lg">{edu.value}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {hasEducationDetails && <div className="h-px bg-border my-12"></div>}
 
           <section>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-8">

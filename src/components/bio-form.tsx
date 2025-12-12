@@ -14,7 +14,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Briefcase, Info, PlusCircle, Sparkles, Trash2, User, Heart, Home, BookOpen, Upload } from 'lucide-react';
+import { Briefcase, Info, PlusCircle, Sparkles, Trash2, User, Heart, Home, BookOpen, Upload, GraduationCap } from 'lucide-react';
 import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from './ui/alert-dialog';
 
 interface BioFormProps {
@@ -33,6 +33,10 @@ const biodataSchema = z.object({
     key: z.string().min(1, 'Key cannot be empty'),
     value: z.string().min(1, 'Value cannot be empty'),
   })),
+  education: z.array(z.object({
+    key: z.string().min(1, 'Key cannot be empty'),
+    value: z.string().min(1, 'Value cannot be empty'),
+  })).optional(),
   fatherName: z.string().optional(),
   fatherOccupation: z.string().optional(),
   motherName: z.string().optional(),
@@ -61,6 +65,11 @@ export default function BioForm({ onFormChange, initialData }: BioFormProps) {
   const { fields: detailFields, append: appendDetail, remove: removeDetail } = useFieldArray({
     control: form.control,
     name: 'details',
+  });
+
+  const { fields: educationFields, append: appendEducation, remove: removeEducation } = useFieldArray({
+    control: form.control,
+    name: 'education',
   });
 
   const { fields: siblingFields, append: appendSibling, remove: removeSibling } = useFieldArray({
@@ -130,8 +139,9 @@ export default function BioForm({ onFormChange, initialData }: BioFormProps) {
         <Form {...form}>
           <form className="space-y-6">
             <Tabs defaultValue="personal" className="w-full">
-              <TabsList className="grid w-full grid-cols-5">
+              <TabsList className="grid w-full grid-cols-6">
                 <TabsTrigger value="personal"><User className="mr-2 h-4 w-4" />Personal</TabsTrigger>
+                <TabsTrigger value="education"><GraduationCap className="mr-2 h-4 w-4" />Education</TabsTrigger>
                 <TabsTrigger value="family"><Home className="mr-2 h-4 w-4" />Family</TabsTrigger>
                 <TabsTrigger value="about"><Info className="mr-2 h-4 w-4" />About</TabsTrigger>
                 <TabsTrigger value="details"><Briefcase className="mr-2 h-4 w-4" />Details</TabsTrigger>
@@ -199,6 +209,36 @@ export default function BioForm({ onFormChange, initialData }: BioFormProps) {
                     </FormItem>
                   )} />
                 </div>
+              </TabsContent>
+
+              <TabsContent value="education" className="mt-6">
+                 <div className="space-y-4">
+                    <h3 className="text-sm font-medium">Educational Qualifications</h3>
+                    {educationFields.map((field, index) => (
+                      <div key={field.id} className="flex items-end gap-2">
+                        <FormField control={form.control} name={`education.${index}.key`} render={({ field }) => (
+                          <FormItem className="flex-1">
+                            <FormLabel className={index !== 0 ? 'sr-only' : ''}>Degree/Exam</FormLabel>
+                            <FormControl><Input placeholder="e.g., Bachelor's Degree" {...field} /></FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )} />
+                        <FormField control={form.control} name={`education.${index}.value`} render={({ field }) => (
+                          <FormItem className="flex-1">
+                            <FormLabel className={index !== 0 ? 'sr-only' : ''}>Institution</FormLabel>
+                            <FormControl><Input placeholder="e.g., University of Malaya" {...field} /></FormControl>
+                             <FormMessage />
+                          </FormItem>
+                        )} />
+                        <Button type="button" variant="ghost" size="icon" onClick={() => removeEducation(index)}>
+                          <Trash2 className="h-4 w-4 text-destructive" />
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                  <Button type="button" variant="outline" size="sm" onClick={() => appendEducation({ key: '', value: '' })} className="mt-4">
+                    <PlusCircle className="mr-2 h-4 w-4" /> Add Qualification
+                  </Button>
               </TabsContent>
 
               <TabsContent value="family" className="mt-6">

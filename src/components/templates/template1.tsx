@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { Separator } from '@/components/ui/separator';
 import type { TemplateProps } from './template-props';
-import { User, Briefcase, MapPin, Info, Home, Heart, BookOpen, Users } from 'lucide-react';
+import { User, Briefcase, MapPin, Info, Home, Heart, BookOpen, Users, GraduationCap } from 'lucide-react';
 
 export default function Template1({ data, includeImage }: TemplateProps) {
   const allDetails = [...data.details];
@@ -10,6 +10,7 @@ export default function Template1({ data, includeImage }: TemplateProps) {
   if (data.hobbies) allDetails.push({ key: 'Hobbies', value: data.hobbies });
 
   const hasFamilyDetails = data.fatherName || data.motherName || data.fatherOccupation || data.motherOccupation || (data.siblings && data.siblings.length > 0);
+  const hasEducationDetails = data.education && data.education.length > 0;
 
   return (
     <div className="bg-card text-card-foreground font-body p-10 md:p-12 lg:p-16">
@@ -37,6 +38,20 @@ export default function Template1({ data, includeImage }: TemplateProps) {
           <h2 className="font-headline text-2xl font-semibold text-primary mb-4 flex items-center"><Info className="mr-3 text-accent" /> About Me</h2>
           <p className="text-lg leading-relaxed text-foreground/80">{data.about}</p>
         </section>
+
+        {hasEducationDetails && (
+          <section className="mb-10 page-break-inside-avoid">
+            <h2 className="font-headline text-2xl font-semibold text-primary mb-6 flex items-center"><GraduationCap className="mr-3 text-accent" /> Education</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 text-lg">
+              {data.education?.map((edu, index) => (
+                <div key={index} className="flex">
+                  <span className="font-semibold w-24">{edu.key}:</span>
+                  <span className="flex-1">{edu.value}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {hasFamilyDetails && (
           <section className="mb-10 page-break-inside-avoid">

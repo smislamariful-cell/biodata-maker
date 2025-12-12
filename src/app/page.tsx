@@ -26,6 +26,8 @@ const initialBiodata: Biodata = {
     { key: 'Contact Phone', value: '01317654893 (Guardian)' },
     { key: 'Email', value: 'sadiyasallim500@gmail.com' },
     { key: 'Address', value: 'Panch bari, Mariam nagar, Ranguniya, Chittagong' },
+  ],
+  education: [
     { key: 'S.S.C', value: 'Kapashgola City Corp. Girls H. School' },
     { key: 'H.S.C', value: 'S.M Nasir Uddin Girls College' },
     { key: 'Hons.', value: 'Southern University Bangladesh' },

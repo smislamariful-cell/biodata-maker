@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import type { TemplateProps } from './template-props';
-import { User, Briefcase, MapPin, Info, Cake, Building2, Home, Heart, Users } from 'lucide-react';
+import { User, Briefcase, MapPin, Info, Cake, Building2, Home, Heart, Users, GraduationCap } from 'lucide-react';
 
 export default function Template2({ data, includeImage }: TemplateProps) {
   const allDetails = [...data.details];
@@ -9,6 +9,7 @@ export default function Template2({ data, includeImage }: TemplateProps) {
   if (data.hobbies) allDetails.push({ key: 'Hobbies', value: data.hobbies });
 
   const hasFamilyDetails = data.fatherName || data.motherName || data.fatherOccupation || data.motherOccupation || (data.siblings && data.siblings.length > 0);
+  const hasEducationDetails = data.education && data.education.length > 0;
 
   return (
     <div className="font-body bg-card text-card-foreground min-h-[29.7cm]">
@@ -61,6 +62,22 @@ export default function Template2({ data, includeImage }: TemplateProps) {
             </h3>
             <p className="text-md leading-relaxed text-foreground/80">{data.about}</p>
           </section>
+
+          {hasEducationDetails && (
+            <section className="mb-10 page-break-inside-avoid">
+              <h3 className="font-headline text-2xl font-bold text-primary border-b-2 border-accent pb-2 mb-4 flex items-center">
+                <GraduationCap className="mr-3" /> Education
+              </h3>
+              <ul className="space-y-3">
+                {data.education?.map((edu, index) => (
+                  <li key={index} className="flex">
+                    <span className="font-semibold w-1/3">{edu.key}</span>
+                    <span className="w-2/3 text-foreground/80">{edu.value}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {hasFamilyDetails && (
             <section className="mb-10 page-break-inside-avoid">
