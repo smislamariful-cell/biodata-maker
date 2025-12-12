@@ -14,7 +14,7 @@ export default function Template1({ data, includeImage }: TemplateProps) {
   return (
     <div className="bg-card text-card-foreground font-body p-10 md:p-12 lg:p-16">
       <div className="max-w-4xl mx-auto">
-        <header className="text-center mb-10">
+        <header className="text-center mb-10 page-break-inside-avoid">
           {includeImage && data.imageUrl && (
             <div className="flex justify-center mb-6">
               <Image
@@ -33,13 +33,13 @@ export default function Template1({ data, includeImage }: TemplateProps) {
 
         <Separator className="my-10 bg-primary/10" />
 
-        <section className="mb-10">
+        <section className="mb-10 page-break-inside-avoid">
           <h2 className="font-headline text-2xl font-semibold text-primary mb-4 flex items-center"><Info className="mr-3 text-accent" /> About Me</h2>
           <p className="text-lg leading-relaxed text-foreground/80">{data.about}</p>
         </section>
 
         {hasFamilyDetails && (
-          <section className="mb-10">
+          <section className="mb-10 page-break-inside-avoid">
             <h2 className="font-headline text-2xl font-semibold text-primary mb-6 flex items-center"><Home className="mr-3 text-accent" /> Family Background</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 text-lg">
               {data.fatherName && <div className="flex items-center"><span className="font-semibold w-40">Father's Name:</span> {data.fatherName}</div>}
@@ -60,7 +60,7 @@ export default function Template1({ data, includeImage }: TemplateProps) {
           </section>
         )}
 
-        <section>
+        <section className="page-break-inside-avoid">
           <h2 className="font-headline text-2xl font-semibold text-primary mb-6 flex items-center"><User className="mr-3 text-accent" /> Personal Details</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 text-lg">
             <div className="flex items-center">
@@ -87,13 +87,13 @@ export default function Template1({ data, includeImage }: TemplateProps) {
         </section>
 
         {data.partnerExpectations && (
-           <section className="mt-10">
+           <section className="mt-10 page-break-inside-avoid">
             <h2 className="font-headline text-2xl font-semibold text-primary mb-4 flex items-center"><Heart className="mr-3 text-accent" /> Partner Expectations</h2>
             <p className="text-lg leading-relaxed text-foreground/80">{data.partnerExpectations}</p>
           </section>
         )}
         
-        <footer className="text-center mt-16 text-muted-foreground text-sm">
+        <footer className="text-center mt-16 text-muted-foreground text-sm page-break-before">
             <p>Generated with BioFlow</p>
         </footer>
       </div>

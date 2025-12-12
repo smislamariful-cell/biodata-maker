@@ -12,8 +12,8 @@ export default function Template2({ data, includeImage }: TemplateProps) {
 
   return (
     <div className="font-body bg-card text-card-foreground min-h-[29.7cm]">
-      <div className="flex flex-col md:flex-row">
-        <aside className="w-full md:w-1/3 bg-secondary/50 p-8 md:p-10 text-secondary-foreground">
+      <div className="flex flex-col print:flex-row">
+        <aside className="w-full print:w-1/3 bg-secondary/50 p-8 print:p-10 text-secondary-foreground page-break-inside-avoid">
           {includeImage && data.imageUrl && (
             <div className="mb-8 flex justify-center">
               <Image
@@ -26,8 +26,8 @@ export default function Template2({ data, includeImage }: TemplateProps) {
               />
             </div>
           )}
-          <h1 className="font-headline text-3xl md:text-4xl font-bold text-primary mb-2 text-center md:text-left">{data.name}</h1>
-          <h2 className="text-lg text-muted-foreground mb-10 text-center md:text-left">{data.occupation}</h2>
+          <h1 className="font-headline text-3xl print:text-4xl font-bold text-primary mb-2 text-center print:text-left">{data.name}</h1>
+          <h2 className="text-lg text-muted-foreground mb-10 text-center print:text-left">{data.occupation}</h2>
           
           <div className="space-y-5 text-sm">
             <div className="flex items-start">
@@ -54,8 +54,8 @@ export default function Template2({ data, includeImage }: TemplateProps) {
           </div>
         </aside>
 
-        <main className="w-full md:w-2/3 p-8 md:p-12">
-          <section className="mb-10">
+        <main className="w-full print:w-2/3 p-8 print:p-12">
+          <section className="mb-10 page-break-inside-avoid">
             <h3 className="font-headline text-2xl font-bold text-primary border-b-2 border-accent pb-2 mb-4 flex items-center">
               <Info className="mr-3" /> About Me
             </h3>
@@ -63,7 +63,7 @@ export default function Template2({ data, includeImage }: TemplateProps) {
           </section>
 
           {hasFamilyDetails && (
-            <section className="mb-10">
+            <section className="mb-10 page-break-inside-avoid">
               <h3 className="font-headline text-2xl font-bold text-primary border-b-2 border-accent pb-2 mb-4 flex items-center">
                 <Home className="mr-3" /> Family Background
               </h3>
@@ -91,7 +91,7 @@ export default function Template2({ data, includeImage }: TemplateProps) {
             </section>
           )}
 
-          <section>
+          <section className="page-break-inside-avoid">
             <h3 className="font-headline text-2xl font-bold text-primary border-b-2 border-accent pb-2 mb-4 flex items-center">
               <User className="mr-3" /> Additional Details
             </h3>
@@ -106,7 +106,7 @@ export default function Template2({ data, includeImage }: TemplateProps) {
           </section>
           
           {data.partnerExpectations && (
-            <section className="mt-10">
+            <section className="mt-10 page-break-inside-avoid">
               <h3 className="font-headline text-2xl font-bold text-primary border-b-2 border-accent pb-2 mb-4 flex items-center">
                 <Heart className="mr-3" /> Partner Expectations
               </h3>

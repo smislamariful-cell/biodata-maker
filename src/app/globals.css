@@ -70,26 +70,27 @@
 @layer utilities {
   @media print {
     .print-hidden {
-      display: none;
+      display: none !important;
     }
-    body * {
-      visibility: hidden;
-    }
-    #printable-area, #printable-area * {
-      visibility: visible;
+    body {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
     #printable-area {
-      position: absolute;
-      left: 0;
-      top: 0;
+      display: block;
       width: 100%;
       height: 100%;
       margin: 0;
       padding: 0;
-      border: none;
-      box-shadow: none;
-      transform: scale(0.95); /* Scale down slightly to fit on one page */
-      transform-origin: top left;
+      border: none !important;
+      box-shadow: none !important;
+      transform: scale(1);
+    }
+    .page-break-before {
+      break-before: page;
+    }
+    .page-break-inside-avoid {
+      break-inside: avoid;
     }
   }
 }
