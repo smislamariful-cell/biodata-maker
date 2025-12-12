@@ -60,7 +60,7 @@ export default function BioPreview({
       return;
     }
 
-    toPng(printableArea, { cacheBust: true })
+    toPng(printableArea, { cacheBust: true, pixelRatio: 2 })
       .then((dataUrl) => {
         const link = document.createElement('a');
         link.download = `${data.name.toLowerCase().replace(/ /g, '-')}-biodata.png`;
@@ -132,12 +132,14 @@ export default function BioPreview({
         </CardContent>
       </Card>
 
-      <div id="printable-container" className="mt-8">
-        <Card id="printable-area" className="w-full overflow-hidden shadow-2xl">
-          <CardContent className="p-0">
-            {SelectedTemplate && <SelectedTemplate data={data} includeImage={includeImage} />}
-          </CardContent>
-        </Card>
+      <div className="mt-8 transform-gpu scale-[0.9] origin-top sm:scale-[1] sm:origin-center lg:scale-[0.65] xl:scale-[0.8] lg:origin-top">
+        <div id="printable-container" className="w-[210mm] min-h-[297mm] h-fit mx-auto shadow-2xl">
+          <Card id="printable-area" className="w-full h-full overflow-hidden shadow-none border-none rounded-none">
+            <CardContent className="p-0">
+              {SelectedTemplate && <SelectedTemplate data={data} includeImage={includeImage} />}
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </div>
   );
