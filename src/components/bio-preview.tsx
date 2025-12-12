@@ -1,8 +1,11 @@
 'use client';
 
-import { FileDown, ImageIcon, ImageOff, Paintbrush, Palette } from 'lucide-react';
+import { useCallback } from 'react';
+import { FileDown, ImageIcon, ImageOff, Paintbrush, Palette, FileImage } from 'lucide-react';
+import { toPng } from 'html-to-image';
 import type { Biodata } from '@/lib/types';
 import { themes } from '@/lib/themes';
+import { useToast } from '@/hooks/use-toast';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -44,12 +47,41 @@ export default function BioPreview({
   onThemeChange,
 }: BioPreviewProps) {
   const SelectedTemplate = templates[template];
+  const { toast } = useToast();
+
+  const handleExportJpg = useCallback(() => {
+    const printableArea = document.getElementById('printable-area');
+    if (!printableArea) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Could not find the printable area.',
+      });
+      return;
+    }
+
+    toPng(printableArea, { cacheBust: true })
+      .then((dataUrl) => {
+        const link = document.createElement('a');
+        link.download = `${data.name.toLowerCase().replace(/ /g, '-')}-biodata.png`;
+        link.href = dataUrl;
+        link.click();
+      })
+      .catch((err) => {
+        console.error(err);
+        toast({
+          variant: 'destructive',
+          title: 'Image Export Failed',
+          description: 'An error occurred while generating the image.',
+        });
+      });
+  }, [data.name, toast]);
 
   return (
     <div className="sticky top-24">
       <Card className="print-hidden">
         <CardContent className="p-4 md:p-6">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 items-end">
              <div className="space-y-2">
               <Label htmlFor="theme-select">Color Theme</Label>
               <Select value={selectedTheme} onValueChange={onThemeChange}>
@@ -83,20 +115,19 @@ export default function BioPreview({
                 </SelectContent>
               </Select>
             </div>
-            <div className="flex items-end space-x-2">
-               <div className="flex items-center space-x-2">
-                <Switch id="include-image" checked={includeImage} onCheckedChange={onImageToggle} />
-                <Label htmlFor="include-image" className="flex items-center">
+            <div className="flex items-center space-x-2 pt-2">
+               <Switch id="include-image" checked={includeImage} onCheckedChange={onImageToggle} />
+                <Label htmlFor="include-image" className="flex items-center cursor-pointer">
                   {includeImage ? <ImageIcon className="mr-2" /> : <ImageOff className="mr-2" />}
                   Show Image
                 </Label>
-              </div>
             </div>
-            <div className="flex items-end">
-              <Button onClick={handlePrint} className="w-full">
-                <FileDown className="mr-2" /> Export to PDF
+             <Button onClick={handleExportJpg}>
+                <FileImage className="mr-2" /> Export to JPG
               </Button>
-            </div>
+            <Button onClick={handlePrint}>
+                <FileDown className="mr-2" /> Export to PDF
+            </Button>
           </div>
         </CardContent>
       </Card>

@@ -11,7 +11,7 @@ import { themes } from '@/lib/themes';
 const initialImageUrl = PlaceHolderImages.find(img => img.id === 'profile-picture')?.imageUrl || '';
 
 const initialBiodata: Biodata = {
-  name: 'Sadiya Salim',
+  name: 'Sadiya Sultana Akhi',
   age: '21',
   occupation: 'Pursuing L.L.B.',
   location: 'Chittagong, Bangladesh',
@@ -26,14 +26,17 @@ const initialBiodata: Biodata = {
     { key: 'Contact Phone', value: '01317654893 (Guardian)' },
     { key: 'Email', value: 'sadiyasallim500@gmail.com' },
     { key: 'Address', value: 'Panch bari, Mariam nagar, Ranguniya, Chittagong' },
+    { key: 'S.S.C', value: 'Kapashgola City Corp. Girls H. School' },
+    { key: 'H.S.C', value: 'S.M Nasir Uddin Girls College' },
+    { key: 'Hons.', value: 'Southern University Bangladesh' },
   ],
   fatherName: 'Mohammad Salim',
   fatherOccupation: 'Businessman',
   motherName: 'Rabeya Begum',
   motherOccupation: 'Housewife',
   siblings: [
-    { name: 'Mohammad Ariful Islam', relation: 'Brother', occupation: 'B.Sc Engineer at Computer Science & Engineering' },
-    { name: 'Effat Sultana Erin', relation: 'Sister', occupation: 'Pursuing Diploma at Architectural Engineering' }
+    { name: 'Mohammad Ariful Islam', relation: 'Brother', occupation: 'AI&ML Engineer' },
+    { name: 'Effat Sultana Erin', relation: 'Sister', occupation: 'Pursuing Diploma at Architecture Technology' }
   ],
   sect: 'Sunni',
   revert: 'Born Muslim',
