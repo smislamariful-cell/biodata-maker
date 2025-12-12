@@ -22,6 +22,13 @@ const initialBiodata: Biodata = {
     { key: 'Religious Practice', value: 'Prays 5 times a day' },
     { key: 'Education', value: 'M.Sc. in Computer Science' },
   ],
+  fatherName: '',
+  motherName: '',
+  siblings: '',
+  sect: '',
+  revert: '',
+  hobbies: '',
+  partnerExpectations: '',
 };
 
 export default function Home() {

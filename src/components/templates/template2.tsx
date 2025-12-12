@@ -1,8 +1,13 @@
 import Image from 'next/image';
 import type { TemplateProps } from './template-props';
-import { User, Briefcase, MapPin, Info, Cake, Building2 } from 'lucide-react';
+import { User, Briefcase, MapPin, Info, Cake, Building2, Home, Heart } from 'lucide-react';
 
 export default function Template2({ data, includeImage }: TemplateProps) {
+  const allDetails = [...data.details];
+  if (data.sect) allDetails.push({ key: 'Sect', value: data.sect });
+  if (data.revert) allDetails.push({ key: 'Revert/Born', value: data.revert });
+  if (data.hobbies) allDetails.push({ key: 'Hobbies', value: data.hobbies });
+
   return (
     <div className="font-body bg-card text-card-foreground min-h-[29.7cm]">
       <div className="flex flex-col md:flex-row">
@@ -55,12 +60,25 @@ export default function Template2({ data, includeImage }: TemplateProps) {
             <p className="text-md leading-relaxed text-foreground/80">{data.about}</p>
           </section>
 
+          {(data.fatherName || data.motherName || data.siblings) && (
+            <section className="mb-10">
+              <h3 className="font-headline text-2xl font-bold text-primary border-b-2 border-accent pb-2 mb-4 flex items-center">
+                <Home className="mr-3" /> Family Background
+              </h3>
+              <ul className="space-y-3">
+                {data.fatherName && <li className="flex"><span className="font-semibold w-1/3">Father's Name</span><span className="w-2/3 text-foreground/80">{data.fatherName}</span></li>}
+                {data.motherName && <li className="flex"><span className="font-semibold w-1/3">Mother's Name</span><span className="w-2/3 text-foreground/80">{data.motherName}</span></li>}
+                {data.siblings && <li className="flex"><span className="font-semibold w-1/3">Siblings</span><span className="w-2/3 text-foreground/80">{data.siblings}</span></li>}
+              </ul>
+            </section>
+          )}
+
           <section>
             <h3 className="font-headline text-2xl font-bold text-primary border-b-2 border-accent pb-2 mb-4 flex items-center">
               <User className="mr-3" /> Additional Details
             </h3>
             <ul className="space-y-3">
-              {data.details.map((detail, index) => (
+              {allDetails.map((detail, index) => (
                 <li key={index} className="flex">
                   <span className="font-semibold w-1/3">{detail.key}</span>
                   <span className="w-2/3 text-foreground/80">{detail.value}</span>
@@ -68,6 +86,15 @@ export default function Template2({ data, includeImage }: TemplateProps) {
               ))}
             </ul>
           </section>
+          
+          {data.partnerExpectations && (
+            <section className="mt-10">
+              <h3 className="font-headline text-2xl font-bold text-primary border-b-2 border-accent pb-2 mb-4 flex items-center">
+                <Heart className="mr-3" /> Partner Expectations
+              </h3>
+              <p className="text-md leading-relaxed text-foreground/80">{data.partnerExpectations}</p>
+            </section>
+          )}
         </main>
       </div>
     </div>

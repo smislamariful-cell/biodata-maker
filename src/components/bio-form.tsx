@@ -14,7 +14,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Briefcase, Info, PlusCircle, Sparkles, Trash2, User } from 'lucide-react';
+import { Briefcase, Info, PlusCircle, Sparkles, Trash2, User, Heart, Home, BookOpen } from 'lucide-react';
 import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from './ui/alert-dialog';
 
 interface BioFormProps {
@@ -33,6 +33,13 @@ const biodataSchema = z.object({
     key: z.string().min(1, 'Key cannot be empty'),
     value: z.string().min(1, 'Value cannot be empty'),
   })),
+  fatherName: z.string().optional(),
+  motherName: z.string().optional(),
+  siblings: z.string().optional(),
+  sect: z.string().optional(),
+  revert: z.string().optional(),
+  hobbies: z.string().optional(),
+  partnerExpectations: z.string().optional(),
 });
 
 export default function BioForm({ onFormChange, initialData }: BioFormProps) {
@@ -101,10 +108,12 @@ export default function BioForm({ onFormChange, initialData }: BioFormProps) {
         <Form {...form}>
           <form className="space-y-6">
             <Tabs defaultValue="personal" className="w-full">
-              <TabsList className="grid w-full grid-cols-3">
+              <TabsList className="grid w-full grid-cols-5">
                 <TabsTrigger value="personal"><User className="mr-2 h-4 w-4" />Personal</TabsTrigger>
+                <TabsTrigger value="family"><Home className="mr-2 h-4 w-4" />Family</TabsTrigger>
                 <TabsTrigger value="about"><Info className="mr-2 h-4 w-4" />About</TabsTrigger>
                 <TabsTrigger value="details"><Briefcase className="mr-2 h-4 w-4" />Details</TabsTrigger>
+                <TabsTrigger value="expectations"><Heart className="mr-2 h-4 w-4" />Partner</TabsTrigger>
               </TabsList>
 
               <TabsContent value="personal" className="mt-6">
@@ -146,6 +155,39 @@ export default function BioForm({ onFormChange, initialData }: BioFormProps) {
                        <FormMessage />
                     </FormItem>
                   )} />
+                   <FormField control={form.control} name="hobbies" render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Hobbies & Interests</FormLabel>
+                      <FormControl><Input placeholder="e.g., Reading, hiking, calligraphy" {...field} /></FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )} />
+                </div>
+              </TabsContent>
+
+              <TabsContent value="family" className="mt-6">
+                <div className="space-y-4">
+                  <FormField control={form.control} name="fatherName" render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Father's Name</FormLabel>
+                      <FormControl><Input placeholder="Father's full name" {...field} /></FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )} />
+                  <FormField control={form.control} name="motherName" render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Mother's Name</FormLabel>
+                      <FormControl><Input placeholder="Mother's full name" {...field} /></FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )} />
+                  <FormField control={form.control} name="siblings" render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Siblings</FormLabel>
+                      <FormControl><Input placeholder="e.g., 1 elder brother, 2 younger sisters" {...field} /></FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )} />
                 </div>
               </TabsContent>
 
@@ -167,8 +209,23 @@ export default function BioForm({ onFormChange, initialData }: BioFormProps) {
 
               <TabsContent value="details" className="mt-6">
                 <div className="space-y-4">
-                  <div className="flex justify-between items-center">
-                    <h3 className="text-sm font-medium">Additional Details</h3>
+                  <FormField control={form.control} name="sect" render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Religious Sect</FormLabel>
+                      <FormControl><Input placeholder="e.g., Sunni, Shia" {...field} /></FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )} />
+                  <FormField control={form.control} name="revert" render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Revert/Born Muslim</FormLabel>
+                      <FormControl><Input placeholder="e.g., Born Muslim" {...field} /></FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )} />
+
+                  <div className="flex justify-between items-center pt-4">
+                    <h3 className="text-sm font-medium">Custom Details</h3>
                     <AlertDialog>
                        <AlertDialogTrigger asChild>
                           <Button type="button" variant="outline" size="sm" onClick={onSuggestDetails}><Sparkles className="mr-2 h-4 w-4" />Suggest Details</Button>
@@ -212,6 +269,19 @@ export default function BioForm({ onFormChange, initialData }: BioFormProps) {
                   </Button>
                 </div>
               </TabsContent>
+
+               <TabsContent value="expectations" className="mt-6">
+                <div className="space-y-2">
+                  <FormField control={form.control} name="partnerExpectations" render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Expectations from a Life Partner</FormLabel>
+                      <FormControl><Textarea placeholder="Describe what you are looking for in a partner..." {...field} rows={8} /></FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )} />
+                </div>
+              </TabsContent>
+
             </Tabs>
           </form>
         </Form>

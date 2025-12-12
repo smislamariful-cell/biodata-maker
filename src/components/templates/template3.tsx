@@ -2,6 +2,16 @@ import Image from 'next/image';
 import type { TemplateProps } from './template-props';
 
 export default function Template3({ data, includeImage }: TemplateProps) {
+  const allDetails = [...data.details];
+  if (data.sect) allDetails.push({ key: 'Sect', value: data.sect });
+  if (data.revert) allDetails.push({ key: 'Revert/Born', value: data.revert });
+  if (data.hobbies) allDetails.push({ key: 'Hobbies', value: data.hobbies });
+
+  const familyDetails = [];
+  if (data.fatherName) familyDetails.push({ key: "Father's Name", value: data.fatherName });
+  if (data.motherName) familyDetails.push({ key: "Mother's Name", value: data.motherName });
+  if (data.siblings) familyDetails.push({ key: 'Siblings', value: data.siblings });
+
   return (
     <div className="bg-card text-card-foreground font-body p-10 md:p-14 min-h-[29.7cm]">
       <div className="relative max-w-4xl mx-auto">
@@ -44,7 +54,7 @@ export default function Template3({ data, includeImage }: TemplateProps) {
                 <h3 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Location</h3>
                 <p className="text-lg">{data.location}</p>
               </div>
-              {data.details.map((detail, index) => (
+              {allDetails.map((detail, index) => (
                 <div key={index} className="space-y-1">
                   <h3 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">{detail.key}</h3>
                   <p className="text-lg">{detail.value}</p>
@@ -52,6 +62,32 @@ export default function Template3({ data, includeImage }: TemplateProps) {
               ))}
             </div>
           </section>
+
+          {familyDetails.length > 0 && <div className="h-px bg-border my-12"></div>}
+
+          {familyDetails.length > 0 && (
+            <section>
+              <h2 className="text-2xl font-bold text-primary mb-6">Family Background</h2>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
+                {familyDetails.map((detail, index) => (
+                  <div key={index} className="space-y-1">
+                    <h3 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">{detail.key}</h3>
+                    <p className="text-lg">{detail.value}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {data.partnerExpectations && <div className="h-px bg-border my-12"></div>}
+
+          {data.partnerExpectations && (
+            <section>
+              <h2 className="text-2xl font-bold text-primary mb-4">Partner Expectations</h2>
+              <p className="text-lg leading-relaxed text-foreground/80">{data.partnerExpectations}</p>
+            </section>
+          )}
+
         </div>
       </div>
     </div>
