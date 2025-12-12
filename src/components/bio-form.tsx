@@ -1,0 +1,221 @@
+'use client';
+
+import { useEffect, useState, useTransition } from 'react';
+import { useForm, useFieldArray } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { handleGenerateContent, handleSuggestDetails } from '@/lib/actions';
+import type { Biodata } from '@/lib/types';
+import { useToast } from '@/hooks/use-toast';
+
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Briefcase, Info, PlusCircle, Sparkles, Trash2, User } from 'lucide-react';
+import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from './ui/alert-dialog';
+
+interface BioFormProps {
+  onFormChange: (data: Biodata) => void;
+  initialData: Biodata;
+}
+
+const biodataSchema = z.object({
+  name: z.string().min(2, 'Name must be at least 2 characters'),
+  age: z.string().refine(val => !isNaN(parseInt(val, 10)) && parseInt(val, 10) > 0, 'Must be a valid age'),
+  occupation: z.string().min(2, 'Occupation must be at least 2 characters'),
+  location: z.string().min(2, 'Location must be at least 2 characters'),
+  imageUrl: z.string().url('Must be a valid URL'),
+  about: z.string().min(10, 'About section is too short'),
+  details: z.array(z.object({
+    key: z.string().min(1, 'Key cannot be empty'),
+    value: z.string().min(1, 'Value cannot be empty'),
+  })),
+});
+
+export default function BioForm({ onFormChange, initialData }: BioFormProps) {
+  const { toast } = useToast();
+  const [isPending, startTransition] = useTransition();
+  const [suggestedDetails, setSuggestedDetails] = useState('');
+
+  const form = useForm<Biodata>({
+    resolver: zodResolver(biodataSchema),
+    defaultValues: initialData,
+  });
+
+  const { fields, append, remove } = useFieldArray({
+    control: form.control,
+    name: 'details',
+  });
+
+  const watchedData = form.watch();
+
+  useEffect(() => {
+    const subscription = form.watch(data => {
+      onFormChange(data as Biodata);
+    });
+    return () => subscription.unsubscribe();
+  }, [form.watch, onFormChange]);
+  
+  const onGenerateAbout = () => {
+    startTransition(async () => {
+      const result = await handleGenerateContent(watchedData);
+      if (result.success && result.content) {
+        form.setValue('about', result.content);
+        toast({
+          title: 'Content Generated',
+          description: 'The "About Me" section has been updated.',
+        });
+      } else {
+        toast({
+          variant: 'destructive',
+          title: 'Error',
+          description: result.error,
+        });
+      }
+    });
+  };
+
+  const onSuggestDetails = async () => {
+    const result = await handleSuggestDetails();
+    if(result.success && result.details) {
+      setSuggestedDetails(result.details);
+    } else {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: result.error,
+      });
+    }
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Your Biodata</CardTitle>
+        <CardDescription>Fill in your details to generate your biodata.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Form {...form}>
+          <form className="space-y-6">
+            <Tabs defaultValue="personal" className="w-full">
+              <TabsList className="grid w-full grid-cols-3">
+                <TabsTrigger value="personal"><User className="mr-2 h-4 w-4" />Personal</TabsTrigger>
+                <TabsTrigger value="about"><Info className="mr-2 h-4 w-4" />About</TabsTrigger>
+                <TabsTrigger value="details"><Briefcase className="mr-2 h-4 w-4" />Details</TabsTrigger>
+              </TabsList>
+
+              <TabsContent value="personal" className="mt-6">
+                <div className="space-y-4">
+                  <FormField control={form.control} name="name" render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Full Name</FormLabel>
+                      <FormControl><Input placeholder="e.g., Aisha Ahmed" {...field} /></FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )} />
+                  <div className="grid grid-cols-2 gap-4">
+                    <FormField control={form.control} name="age" render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Age</FormLabel>
+                        <FormControl><Input type="number" placeholder="e.g., 28" {...field} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )} />
+                    <FormField control={form.control} name="location" render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>City, Country</FormLabel>
+                        <FormControl><Input placeholder="e.g., Kuala Lumpur, Malaysia" {...field} /></FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )} />
+                  </div>
+                  <FormField control={form.control} name="occupation" render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Occupation</FormLabel>
+                      <FormControl><Input placeholder="e.g., Software Engineer" {...field} /></FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )} />
+                   <FormField control={form.control} name="imageUrl" render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Image URL (Optional)</FormLabel>
+                      <FormControl><Input placeholder="https://..." {...field} /></FormControl>
+                       <FormMessage />
+                    </FormItem>
+                  )} />
+                </div>
+              </TabsContent>
+
+              <TabsContent value="about" className="mt-6">
+                <div className="space-y-2">
+                  <FormField control={form.control} name="about" render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>About Me</FormLabel>
+                      <FormControl><Textarea placeholder="Tell us about yourself..." {...field} rows={8} /></FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )} />
+                  <Button type="button" variant="outline" size="sm" onClick={onGenerateAbout} disabled={isPending}>
+                    <Sparkles className="mr-2 h-4 w-4" />
+                    {isPending ? 'Generating...' : 'Generate with AI'}
+                  </Button>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="details" className="mt-6">
+                <div className="space-y-4">
+                  <div className="flex justify-between items-center">
+                    <h3 className="text-sm font-medium">Additional Details</h3>
+                    <AlertDialog>
+                       <AlertDialogTrigger asChild>
+                          <Button type="button" variant="outline" size="sm" onClick={onSuggestDetails}><Sparkles className="mr-2 h-4 w-4" />Suggest Details</Button>
+                       </AlertDialogTrigger>
+                       <AlertDialogContent>
+                         <AlertDialogHeader>
+                           <AlertDialogTitle>AI-Powered Suggestions</AlertDialogTitle>
+                           <AlertDialogDescription className="whitespace-pre-wrap font-code">{suggestedDetails || 'Loading suggestions...'}</AlertDialogDescription>
+                         </AlertDialogHeader>
+                         <AlertDialogFooter>
+                           <AlertDialogAction>Got it!</AlertDialogAction>
+                         </AlertDialogFooter>
+                       </AlertDialogContent>
+                    </AlertDialog>
+                  </div>
+                  <div className='space-y-4'>
+                    {fields.map((field, index) => (
+                      <div key={field.id} className="flex items-end gap-2">
+                        <FormField control={form.control} name={`details.${index}.key`} render={({ field }) => (
+                          <FormItem className="flex-1">
+                            <FormLabel className={index !== 0 ? 'sr-only' : ''}>Field</FormLabel>
+                            <FormControl><Input placeholder="e.g., Height" {...field} /></FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )} />
+                        <FormField control={form.control} name={`details.${index}.value`} render={({ field }) => (
+                          <FormItem className="flex-1">
+                            <FormLabel className={index !== 0 ? 'sr-only' : ''}>Value</FormLabel>
+                            <FormControl><Input placeholder="e.g., 5' 5&quot;" {...field} /></FormControl>
+                             <FormMessage />
+                          </FormItem>
+                        )} />
+                        <Button type="button" variant="ghost" size="icon" onClick={() => remove(index)}>
+                          <Trash2 className="h-4 w-4 text-destructive" />
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                  <Button type="button" variant="outline" size="sm" onClick={() => append({ key: '', value: '' })}>
+                    <PlusCircle className="mr-2 h-4 w-4" /> Add Custom Field
+                  </Button>
+                </div>
+              </TabsContent>
+            </Tabs>
+          </form>
+        </Form>
+      </CardContent>
+    </Card>
+  );
+}
