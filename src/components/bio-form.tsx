@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
+import { useEffect, useState, useTransition, ChangeEvent } from 'react';
 import { useForm, useFieldArray } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -14,7 +14,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Briefcase, Info, PlusCircle, Sparkles, Trash2, User, Heart, Home, BookOpen } from 'lucide-react';
+import { Briefcase, Info, PlusCircle, Sparkles, Trash2, User, Heart, Home, BookOpen, Upload } from 'lucide-react';
 import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from './ui/alert-dialog';
 
 interface BioFormProps {
@@ -27,7 +27,7 @@ const biodataSchema = z.object({
   age: z.string().refine(val => !isNaN(parseInt(val, 10)) && parseInt(val, 10) > 0, 'Must be a valid age'),
   occupation: z.string().min(2, 'Occupation must be at least 2 characters'),
   location: z.string().min(2, 'Location must be at least 2 characters'),
-  imageUrl: z.string().url('Must be a valid URL'),
+  imageUrl: z.string(),
   about: z.string().min(10, 'About section is too short'),
   details: z.array(z.object({
     key: z.string().min(1, 'Key cannot be empty'),
@@ -77,6 +77,17 @@ export default function BioForm({ onFormChange, initialData }: BioFormProps) {
     return () => subscription.unsubscribe();
   }, [form.watch, onFormChange]);
   
+  const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        form.setValue('imageUrl', reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
   const onGenerateAbout = () => {
     startTransition(async () => {
       const result = await handleGenerateContent(watchedData);
@@ -161,8 +172,22 @@ export default function BioForm({ onFormChange, initialData }: BioFormProps) {
                   )} />
                    <FormField control={form.control} name="imageUrl" render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Image URL (Optional)</FormLabel>
-                      <FormControl><Input placeholder="https://..." {...field} /></FormControl>
+                      <FormLabel>Profile Picture</FormLabel>
+                      <FormControl>
+                        <div className="flex items-center gap-4">
+                           <Input id="picture" type="file" className="hidden" onChange={handleImageUpload} accept="image/*" />
+                           <label htmlFor="picture" className="cursor-pointer flex-1">
+                            <Button type="button" asChild className="w-full">
+                              <span className="flex items-center gap-2">
+                                <Upload className="h-4 w-4" /> Upload Image
+                              </span>
+                             </Button>
+                           </label>
+                           {watchedData.imageUrl && (
+                              <img src={watchedData.imageUrl} alt="Preview" className="h-10 w-10 rounded-full object-cover" />
+                           )}
+                        </div>
+                      </FormControl>
                        <FormMessage />
                     </FormItem>
                   )} />
